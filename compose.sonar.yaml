@@ -1,0 +1,19 @@
+name: sonarqube-local
+
+services:
+  sonarqube:
+    image: sonarqube:26.10.0.133078-community
+    container_name: sonarqube
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_26_10_data:/opt/sonarqube/data
+      - sonarqube_26_10_extensions:/opt/sonarqube/extensions
+      - sonarqube_26_10_logs:/opt/sonarqube/logs
+
+volumes:
+  sonarqube_26_10_data:
+  sonarqube_26_10_extensions:
+  sonarqube_26_10_logs:
