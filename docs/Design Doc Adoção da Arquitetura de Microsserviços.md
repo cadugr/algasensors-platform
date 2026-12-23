@@ -10,6 +10,8 @@ Este documento de design detalha a adoção de uma arquitetura de microsserviço
 
 A arquitetura de microsserviços permite escalabilidade, resiliência, manutenção e desenvolvimento independentes para cada **capacidade de negócio**.
 
+![Diagrama da arquitetura do AlgaSensors](AlgaSensors%20-%20Arquitetura.png)
+
 ### 2. Objetivos
 
 - **Escalabilidade Independente**: Permitir a escalabilidade individual de cada serviço com base na sua carga de trabalho específica.
@@ -88,7 +90,7 @@ A abordagem para a criação dos microsserviços foi baseada na **divisão por 
     - Propriedades
         - Id: UUIDv7
         - SensorId: TSID
-        - Registred At: OffsetDateTime
+        - Registered At: OffsetDateTime
         - Value: Double
 
 ### 3.4 Serviço de Temperature Monitoring
@@ -108,7 +110,7 @@ A abordagem para a criação dos microsserviços foi baseada na **divisão por 
 - `DELETE /api/sensors/{sensorId}/alert`: Deleta configuração de alerta de temperatura
 - `GET /api/sensors/{sensorId}/monitoring`: Detalhes do monitoramento
 - `PUT /api/sensors/{sensorId}/monitoring/enable`: Ativa monitoramento
-- `DELETE /api/sensors/{sensorId}/monitorig/enable`: Inativa monitoramento
+- `DELETE /api/sensors/{sensorId}/monitoring/enable`: Inativa monitoramento
 
 **Tecnologias Sugeridas:**
 
@@ -119,9 +121,9 @@ A abordagem para a criação dos microsserviços foi baseada na **divisão por 
 
 - Temperature Log
     - Propriedades
-        - Id: UUID
+        - Id: UUIDv7
         - SensorId: TSID
-        - Registred At: OffsetDateTime
+        - Registered At: OffsetDateTime
         - Value: Double
 - Sensor Monitoring
     - Id: TSID
