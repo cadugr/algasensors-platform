@@ -47,6 +47,7 @@ A abordagem para a criação dos microsserviços foi baseada na **divisão por 
 - `POST /api/sensors`: Cadastra um novo sensor
 - `GET /api/sensors`: Lista todos os sensores
 - `GET /api/sensors/{sensorId}`: Obtém sensor específico
+- `GET /api/sensors/{sensorId}/detail`: Obtém sensor específico com os detalhes do monitoramento
 - `PUT /api/sensors/{sensorId}`: Atualiza sensor específico
 - `DELETE /api/sensors/{sensorId}`: Remove sensor específico
 - `PUT /api/sensors/{sensorId}/enable`: Ativa sensor específico
@@ -146,6 +147,7 @@ A comunicação entre os microsserviços foi projetada para refletir as **capac
 **Síncrona:** Utilização de HTTP em APIs RESTful para comunicações em tempo real.
 
 - **Exemplo:** O serviço de **Device Management** envia uma requisição ao **Temperature Monitoring** para desativar o monitoramento caso o sensor seja desativado.
+- **Exemplo:** O serviço de **Device Management** consulta o **Temperature Monitoring** para obter os detalhes do monitoramento de um sensor.
 
 ### 5. **Problema e Solução**
 
