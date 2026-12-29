@@ -79,10 +79,12 @@ cd algasensors-platform
 
 ## 🐳 Infraestrutura com Docker
 
-| Arquivo | O que inicia | Necessário? | Painel |
+O [`docker-compose.yml`](docker-compose.yml) reúne toda a infraestrutura:
+
+| Serviço no Compose | O que é | Necessário? | Painel |
 |---|---|---|---|
-| [`docker-compose.yml`](docker-compose.yml) | 🐇 RabbitMQ, que leva as temperaturas de um serviço ao outro | **Sim** | `http://localhost:15672` |
-| [`compose.sonar.yaml`](compose.sonar.yaml) | 🔍 SonarQube, para analisar a qualidade do código | Opcional | `http://localhost:9000` |
+| `algasensors-rabbitmq` | 🐇 RabbitMQ, que leva as temperaturas de um serviço ao outro | **Sim** | `http://localhost:15672` |
+| `sonarqube` | 🔍 SonarQube, para analisar a qualidade do código | Opcional | `http://localhost:9000` |
 
 O RabbitMQ usa as portas `5672` (serviços) e `15672` (painel). O usuário e a senha do painel estão no próprio `docker-compose.yml` e servem só para desenvolvimento.
 
@@ -93,8 +95,10 @@ O banco de dados não precisa de Docker: cada serviço que grava dados usa o H2,
 **1. Inicie o RabbitMQ**, na raiz do projeto:
 
 ```bash
-docker compose up -d
+docker compose up -d algasensors-rabbitmq
 ```
+
+> 💡 Para iniciar também o SonarQube, execute `docker compose up -d`, sem o nome do serviço.
 
 **2. Inicie os serviços**, cada um em um terminal, a partir da raiz do projeto e **nesta ordem**:
 
@@ -114,7 +118,7 @@ Espere cada serviço terminar de iniciar antes de passar ao próximo. No Windows
 
 > 💡 A ordem importa quando o RabbitMQ é novo: o Temperature Processing cria nele um recurso de que o Temperature Monitoring precisa.
 
-**3. Para encerrar**, use `Ctrl+C` em cada terminal e pare o RabbitMQ:
+**3. Para encerrar**, use `Ctrl+C` em cada terminal e pare os containers:
 
 ```bash
 docker compose stop
@@ -125,7 +129,7 @@ docker compose stop
 **SonarQube (opcional):**
 
 ```bash
-docker compose -f compose.sonar.yaml up -d
+docker compose up -d sonarqube
 ```
 
 ## 📘 Documentação

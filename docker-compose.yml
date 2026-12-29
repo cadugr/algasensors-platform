@@ -11,5 +11,19 @@ services:
     volumes:
       - algasensors-rabbitmq:/var/lib/rabbitmq/
       - ./configs/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins
+  sonarqube:
+    image: sonarqube:26.10.0.133078-community
+    container_name: sonarqube
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_26_10_data:/opt/sonarqube/data
+      - sonarqube_26_10_extensions:/opt/sonarqube/extensions
+      - sonarqube_26_10_logs:/opt/sonarqube/logs
 volumes:
     algasensors-rabbitmq:
+    sonarqube_26_10_data:
+    sonarqube_26_10_extensions:
+    sonarqube_26_10_logs:
